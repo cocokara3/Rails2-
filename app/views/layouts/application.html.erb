@@ -18,6 +18,34 @@
   </head>
 
   <body>
+  <header>
+  <nav>
+    <% if user_signed_in? %>
+      <%# --- ログイン中：ユーザー名とアイコンを表示 --- %>
+      <div class="user-nav">
+        <% if current_user.avatar.attached? %>
+          <%= image_tag current_user.avatar, size: "40x40", style: "border-radius: 50%;" %>
+        <% else %>
+          <%= image_tag "default_icon.png", size: "40x40" %>
+        <% end %>
+        
+        <span><%= current_user.name %> さん</span>
+
+        <ul>
+          <li><%= link_to "プロフィール編集", edit_user_registration_path %></li>
+          <li><%= link_to "ログアウト", destroy_user_session_path, data: { turbo_method: :delete } %></li>
+        </ul>
+      </div>
+
+    <% else %>
+      <%# --- ログアウト中：新規登録とログインを表示 --- %>
+      <div class="guest-nav">
+        <%= link_to "新規登録", new_user_registration_path %>
+        <%= link_to "ログイン", new_user_session_path %>
+      </div>
+    <% end %>
+  </nav>
+</header>
   <p class="notice"><%= notice %></p>
   <p class="alert"><%= alert %></p>
     <%= yield %>

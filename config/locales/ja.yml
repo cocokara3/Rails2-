@@ -1,0 +1,15 @@
+ja:
+  errors:
+    messages:
+      not_found: "は見つかりませんでした。"
+      already_confirmed: "は既に承認済みです。再ログインしてください。"
+      not_locked: "はロックされていません。"
+      not_saved:
+        one: "エラーが発生したため %{resource} は保存されませんでした。"
+        other: "%{count} 件のエラーが発生したため %{resource} は保存されませんでした。"
+  devise:
+    failure:
+      already_authenticated: "既にログインしています。"
+      unauthenticated: "ログインまたは登録が必要です。"
+      last_attempt: "あなたのアカウントがロックされる前の、最後の試行です。"
+      invalid: "%{authentication_keys} またはパスワードが違います。"
