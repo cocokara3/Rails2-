@@ -6,7 +6,13 @@ Rails.application.routes.draw do
   devise_for :users
 
   # 3. ユーザー一覧・詳細のルーティング
-  resources :users, only: [:index, :show]
+  resources :users, only: [:index, :show] do
+  collection do
+    get :account  # ←（マイページ用）
+    get :profile          # ←（プロフィール編集画面用）
+   patch :profile_update  # ←（プロフィール更新処理用）
+    end
+end
 
   # デフォルト設定 
   get "up" => "rails/health#show", as: :rails_health_check
