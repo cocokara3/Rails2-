@@ -1,2 +1,26 @@
-<h1>Users#index</h1>
-<p>Find me in app/views/users/index.html.erb</p>
+<h2>ユーザー一覧</h2>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>アイコン</th>
+      <th>名前</th>
+      <th>リンク</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr>
+        <td>
+          <% if user.avatar.attached? %>
+            <%= image_tag user.avatar, size: "50x50", style: "border-radius: 50%;" %>
+          <% else %>
+            <%= image_tag "default_icon.png", size: "50x50" %>
+          <% end %>
+        </td>
+        <td><%= user.name %></td>
+        <td><%= link_to "詳細を見る", user_path(user) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
