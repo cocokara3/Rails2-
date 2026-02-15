@@ -6,4 +6,6 @@ class User < ApplicationRecord
 
  # 追記：名前を必須項目にするバリデーション
   validates :name, presence: true      
+ # 追記：ユーザーは一つのアバター画像を持てるようにする
+  has_one_attached :avatar
 end
