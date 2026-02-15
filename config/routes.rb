@@ -1,16 +1,15 @@
 Rails.application.routes.draw do
-  devise_for :users
+  # 1. ルートパス（トップページ）の設定
   root 'top_pages#index'
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # 2. Deviseの設定
+  devise_for :users
+
+  # 3. ユーザー一覧・詳細のルーティング
+  resources :users, only: [:index, :show]
+
+  # デフォルト設定 
   get "up" => "rails/health#show", as: :rails_health_check
-
-  # Render dynamic PWA files from app/views/pwa/*
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end
