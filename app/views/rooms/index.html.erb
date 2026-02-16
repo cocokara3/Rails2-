@@ -7,8 +7,8 @@
         <th style="width: 150px;">施設画像</th>
         <th>施設名</th>
         <th>紹介文</th>
-        <th>宿泊料金（/日）</th>
-        <th>作成日</th>
+        <th class="text-end" style="width: 160px;">宿泊料金（/日）</th>
+        <th class="text-center" style="width: 120px;">作成日</th>
       </tr>
     </thead>
     <tbody>
@@ -29,11 +29,12 @@
               <%= room.introduction %>
             </div>
           </td>
-          <td>
-            <span class="text-primary fw-bold">¥<%= room.price.to_s(:delimited) %></span>
-          </td>
-          <td>
-            <%= room.created_at.strftime("%Y/%m/%d") %>
+         <td class="text-end">
+           <span class="fw-bold">¥<%= number_with_delimiter(room.price) %></span>
+           <span class="small text-muted">/日</span>
+         </td>
+          <td class="text-center">
+            <%= room.created_at.to_fs(:jp) %>
           </td>
         </tr>
       <% end %>
