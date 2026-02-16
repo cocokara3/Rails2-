@@ -42,7 +42,8 @@
                 <li><%= link_to "施設一覧", "#", class: "dropdown-item" %></li>
                 <li><%= link_to "施設登録", "#", class: "dropdown-item" %></li>
                 <li><%= link_to "予約済み一覧", "#", class: "dropdown-item" %></li>
-                <li><%= link_to "アカウント", account_users_path, class: "dropdown-item" %></li>
+               <li><%= link_to "プロフィール", profile_users_path, class: "dropdown-item" %></li>
+               <li><%= link_to "アカウント", account_users_path, class: "dropdown-item" %></li>
                 <li><hr class="dropdown-divider"></li>
                 <li><%= link_to "ログアウト", destroy_user_session_path, data: { turbo_method: :delete }, class: "dropdown-item text-danger" %></li>
               </ul>

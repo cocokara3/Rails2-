@@ -1,21 +1,22 @@
 <div class="container mt-5">
-  <div class="card mx-auto shadow-sm" style="max-width: 600px;">
-    <div class="card-header bg-white">
+  <div class="card mx-auto shadow-sm" style="max-width: 500px;">
+    <div class="card-header bg-white py-3">
       <h2 class="h5 mb-0">アカウント情報</h2>
     </div>
-    <div class="card-body">
-      <div class="mb-4">
-        <label class="text-muted small">メールアドレス</label>
-        <p class="fs-5"><%= @user.email %></p>
+    <div class="card-body p-4">
+      <div class="mb-3">
+        <label class="small text-muted mb-1">メールアドレス</label>
+        <p class="fs-5 fw-bold"><%= @user.email %></p>
       </div>
       <div class="mb-4">
-        <label class="text-muted small">パスワード</label>
-        <p class="fs-5">*********</p>
+        <label class="small text-muted mb-1">パスワード</label>
+        <p class="fs-5 fw-bold">*********</p>
       </div>
+      
+      <hr class="my-4">
       
       <div class="d-grid gap-2">
         <%= link_to "アカウント情報を編集する", edit_user_registration_path, class: "btn btn-primary" %>
-        <%= link_to "プロフィールを編集する", "#", class: "btn btn-outline-secondary" %> <%# 後でリンクを修正 %>
       </div>
     </div>
   </div>

@@ -5,11 +5,12 @@ Rails.application.routes.draw do
   # 2. Deviseの設定
   devise_for :users
 
-  # 3. ユーザー一覧・詳細のルーティング
-  resources :users, only: [:index, :show] do
+  # 3. ユーザー関連のルーティング
+  resources :users, only: [] do
   collection do
     get :account  # ←（マイページ用）
-    get :profile          # ←（プロフィール編集画面用）
+    get :profile          # ←（プロフィール用）
+    get :edit_profile # ←（プロフィール編集用）
    patch :profile_update  # ←（プロフィール更新処理用）
     end
 end
