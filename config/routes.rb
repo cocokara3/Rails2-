@@ -21,10 +21,17 @@ Rails.application.routes.draw do
 
   # 施設関連のルーティング
   resources :rooms, only: [:index, :show, :new, :create] do
-  collection do
-    get 'search' # （検索用）
-  end
-end
+    collection do
+      get 'search' # （検索用）
+   end
+ end
+
+ # 予約関連のルーティング
+ resources :reservations, only: [:index, :create] do
+   collection do
+     post 'confirm' # （予約確認用）
+   end
+ end
   # デフォルト設定 
   get "up" => "rails/health#show", as: :rails_health_check
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker

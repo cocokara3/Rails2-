@@ -1,0 +1,51 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <h2 class="h4 mb-4 text-center">予約内容の確認</h2>
+      
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h5 class="fw-bold mb-4"><%= @room.name %></h5>
+          
+          <table class="table border-top">
+            <tr>
+              <th class="bg-light w-40">チェックイン</th>
+              <td><%= @reservation.start_date.to_fs(:jp) %></td>
+            </tr>
+            <tr>
+              <th class="bg-light">チェックアウト</th>
+              <td><%= @reservation.end_date.to_fs(:jp) %></td>
+            </tr>
+            <tr>
+              <th class="bg-light">宿泊日数</th>
+              <td><%= @stay_days %> 日</td>
+            </tr>
+            <tr>
+              <th class="bg-light">人数</th>
+              <td><%= @reservation.person_num %> 名</td>
+            </tr>
+            <tr>
+              <th class="bg-light text-primary">お支払い金額</th>
+              <td class="fw-bold text-primary">¥<%= number_with_delimiter(@total_price) %></td>
+            </tr>
+          </table>
+
+          <p class="small text-muted mb-4">上記の内容でよろしければ「予約を確定する」ボタンを押してください。</p>
+
+          <%= form_with model: @reservation, url: reservations_path, method: :post, local: true do |f| %>
+            <%= f.hidden_field :start_date %>
+            <%= f.hidden_field :end_date %>
+            <%= f.hidden_field :person_num %>
+            <%= f.hidden_field :room_id %>
+            <%= f.hidden_field :user_id %>
+            
+            <div class="d-grid gap-2">
+              <%= f.submit "予約を確定する", class: "btn btn-primary btn-lg" %>
+              <%= link_to "修正する", :back, class: "btn btn-outline-secondary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

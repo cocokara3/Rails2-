@@ -8,6 +8,7 @@ class RoomsController < ApplicationController
 
   def show
     @room = Room.find(params[:id])
+    @reservation = Reservation.new # 予約フォーム用のインスタンス変数
   end
 
   def new
