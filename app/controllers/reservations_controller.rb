@@ -24,14 +24,19 @@ class ReservationsController < ApplicationController
   end
 
   # 予約確定アクション
-  def create
-    @reservation = Reservation.new(reservation_params)
-    if @reservation.save
-      redirect_to reservations_path, notice: "予約が完了しました"
-    else
-      render "confirm"
-    end
-  end
+ def create
+   @reservation = Reservation.new(reservation_params)
+   # current_user.id が params に含まれていない場合に備えてセット
+   @reservation.user_id = current_user.id
+  
+   if @reservation.save
+     # 成功したら予約一覧ページへ
+     redirect_to reservations_path, notice: "予約が完了しました"
+   else
+     # 失敗したら詳細ページに戻す
+     redirect_to room_path(@reservation.room_id), alert: "予約に失敗しました"
+   end
+ end
 
   private
 
