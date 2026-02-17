@@ -12,15 +12,19 @@ Rails.application.routes.draw do
   # ユーザー関連のルーティング
   resources :users, only: [] do
    collection do
-     get :account  # ←（マイページ用）
-     get :profile          # ←（プロフィール用）
-     get :edit_profile # ←（プロフィール編集用）
-     patch :profile_update  # ←（プロフィール更新処理用）
+     get :account  # （マイページ用）
+     get :profile          # （プロフィール用）
+     get :edit_profile # （プロフィール編集用）
+     patch :profile_update  # （プロフィール更新処理用）
     end
  end
 
   # 施設関連のルーティング
-  resources :rooms, only: [:index, :show, :new, :create]
+  resources :rooms, only: [:index, :show, :new, :create] do
+  collection do
+    get 'search' # （検索用）
+  end
+end
   # デフォルト設定 
   get "up" => "rails/health#show", as: :rails_health_check
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
