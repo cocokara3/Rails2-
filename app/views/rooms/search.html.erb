@@ -22,26 +22,35 @@
   </div>
   <p class="text-muted"><%= @count %> 件の施設が見つかりました</p>
 
-  <div class="row row-cols-1 row-cols-md-3 g-4">
-    <% @rooms.each do |room| %>
-      <div class="col">
-        <div class="card h-100 shadow-sm">
-          <% if room.image.attached? %>
-            <%= image_tag room.image, class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
-          <% else %>
-            <%= image_tag "default_room.png", class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
-          <% end %>
-          
-          <div class="card-body">
-            <h5 class="card-title"><%= link_to room.name, room_path(room), class: "text-decoration-none fw-bold" %></h5>
-            <p class="small text-muted mb-2"><i class="bi bi-geo-alt"></i> <%= room.address %></p>
-            <p class="card-text text-truncate-2 small"><%= room.introduction %></p>
+ <div class="row row-cols-1 row-cols-md-3 g-4">
+  <% @rooms.each do |room| %>
+    <div class="col">
+      <div class="card h-100 shadow-sm hover-shadow">
+        <%# 施設画像 %>
+        <% if room.image.attached? %>
+          <%= image_tag room.image, class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
+        <% else %>
+          <%= image_tag "default_room.png", class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
+        <% end %>
+        
+        <div class="card-body">
+          <h5 class="card-title fw-bold"><%= room.name %></h5> <!-- 施設名 -->
+          <p class="small text-muted mb-2"><i class="bi bi-geo-alt"></i> <%= room.address %></p> <!-- 住所 -->
+          <div class="card-text text-muted small mb-3" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+            <%= room.introduction %>
           </div>
-          <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
-            <span class="fw-bold text-primary">¥<%= number_with_delimiter(room.price) %> /日</span>
+          
+          <div class="d-flex justify-content-between align-items-center mt-auto">
+            <span class="fw-bold text-primary">¥<%= number_with_delimiter(room.price) %> <small class="text-muted">/日</small></span>
           </div>
         </div>
+
+        <%# 仕様：詳細ページへのリンクボタン %>
+        <div class="card-footer bg-white border-top-0 pb-3">
+          <%= link_to "詳細はこちら", room_path(room), class: "btn btn-outline-primary w-100 fw-bold" %>
+        </div>
       </div>
+    </div>
     <% end %>
   </div>
 </div>

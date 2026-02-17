@@ -8,6 +8,7 @@ class User < ApplicationRecord
   validates :name, presence: true      
  # ユーザーは一つのアバター画像を持てるようにする
   has_one_attached :avatar
-  #roomモデルとの関連付け
+  #各モデルとの関連付け
   has_many :rooms, dependent: :destroy
+  has_many :reservations, dependent: :destroy
 end
