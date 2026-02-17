@@ -16,7 +16,7 @@ class ReservationsController < ApplicationController
       # 合計金額の計算
       @total_price = @stay_days * @reservation.person_num * @room.price
     end
-NG
+
     # バリデーションチェック
     if @reservation.invalid?
       render "rooms/show", status: :unprocessable_entity

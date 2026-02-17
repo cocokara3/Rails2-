@@ -37,7 +37,7 @@
            <div class="card-body">
              <h4 class="h5 fw-bold mb-3">この施設を予約する</h4>
           
-              <%= form_with model: @reservation, url: confirm_reservations_path, method: :post, local: true do |f| %>
+              <%= form_with model: @reservation, url: confirm_reservations_path, method: :post,data: { turbo: false }, local: true do |f| %>
               <%= f.hidden_field :room_id, value: @room.id %>
                
              <div class="mb-3">
