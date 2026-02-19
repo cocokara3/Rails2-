@@ -8,21 +8,25 @@
         <div class="mb-3">
           <%= f.label :name, "施設名", class: "form-label" %>
           <%= f.text_field :name, class: "form-control", placeholder: "施設名を入力してください" %>
+          <%= error_message_for(@room, :name) %>
         </div>
 
         <div class="mb-3">
           <%= f.label :introduction, "施設詳細", class: "form-label" %>
           <%= f.text_area :introduction, class: "form-control", rows: 5, placeholder: "施設の詳細な説明を入力してください" %>
+          <%= error_message_for(@room, :introduction) %>
         </div>
 
         <div class="mb-3">
           <%= f.label :price, "宿泊料金（/日）", class: "form-label" %>
           <%= f.number_field :price, class: "form-control", placeholder: "1以上の数値を入力" %>
+          <%= error_message_for(@room, :price) %>
         </div>
 
         <div class="mb-3">
           <%= f.label :address, "住所", class: "form-label" %>
           <%= f.text_field :address, class: "form-control", placeholder: "住所を入力してください" %>
+          <%= error_message_for(@room, :address) %>
         </div>
 
         <div class="mb-4">
